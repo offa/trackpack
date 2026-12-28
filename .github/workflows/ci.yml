@@ -27,7 +27,8 @@ jobs:
       - name: Test
         run: uv run pytest
       - name: Lint (pylint)
-        run: uv run pylint trackpack test
+        # Workaround for pylint-dev/pylint#11528; requires pytest with dill 0.4.2
+        run: uv run pylint ${{ matrix.python == '3.15' && '--jobs=1' || '' }} trackpack test
       - name: Lint (ruff)
         run: uv run ruff check --output-format=github .
       - name: Lint (pyrefly)
