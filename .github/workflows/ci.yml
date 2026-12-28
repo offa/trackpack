@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [ "3.10", "3.11", "3.12", "3.13", "3.14" ]
+        python: [ "3.10", "3.11", "3.12", "3.13", "3.14", "3.15" ]
     name: python-${{ matrix.python }}
     steps:
       - name: Checkout
@@ -27,7 +27,8 @@ jobs:
       - name: Test
         run: uv run pytest
       - name: Lint (pylint)
-        run: uv run pylint trackpack test
+        # Workaround for pylint-dev/pylint#11528; requires pytest with dill 0.4.2
+        run: uv run pylint ${{ matrix.python == '3.15' && '--jobs=1' || '' }} trackpack test
       - name: Lint (ruff)
         run: uv run ruff check --output-format=github .
       - name: Lint (pyrefly)
